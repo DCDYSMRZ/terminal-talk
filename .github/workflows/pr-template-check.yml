@@ -1,25 +1,14 @@
-name: PR Template Check
+name: PR Template Check Disabled
 
 on:
-  pull_request:
-    branches: [main]
-    types: [opened, edited, reopened, synchronize, ready_for_review]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  pr-template:
+  disabled:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 22
-
-      - name: Validate PR description template
-        run: node scripts/check-pr-template.mjs
+      - name: PR template check disabled
+        run: echo "Automated PR template checks are disabled for this mirror repository."
